@@ -36,7 +36,7 @@ async function loadSource(): Promise<State> {
     try { ({ entries } = await loadIndex()); }
     catch (e) { if (isNoBridge(String((e as Error)?.message ?? e))) return { kind: "connect" }; throw e; }
     const e = (entries as { indexKey?: string; abilities?: IndexAbility[]; verifiedAt?: string; counts?: { tools: number } }[]).find((x) => x.indexKey === site);
-    if (!e) return { kind: "empty", message: `${site} isn't in your local index. Run secret-menu explain on it first.` };
+    if (!e) return { kind: "empty", message: `${site} isn't in your local index. Run npx secret-menu explain <url> first.` };
     const tools = e.counts?.tools == null ? "? tools" : countLabel(e.counts.tools, "tool");
     return { kind: "ready", source: { host: hostOf(site), abilities: e.abilities ?? [], from: `local index, verified ${e.verifiedAt ? new Date(e.verifiedAt).toLocaleString() : "at an unknown time"} (${tools})` } };
   }

@@ -6,6 +6,7 @@ import { Mark } from "@/components/mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LabelFrom, LabelPill } from "@/components/label-pill";
 import { SiteIcon } from "@/components/site-icon";
+import { displayName } from "@/lib/site-data";
 import { explainTab, NO_WEBMCP, type Ability, type ExplainReport } from "@/lib/abilities";
 import { bare, hostOf, isWeb, openExtensionPage } from "@/lib/pages";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ import { hasMoreBelow } from "@/lib/scroll-cue";
 import { countLabel } from "@/lib/plural";
 import { ABILITIES_PAGE_TITLE, detailsId, MAIN_ID, MAIN_STATE_ID, PAGE_MAIN_LABEL, POPUP_MAIN_LABEL, stateName } from "@/lib/test-hooks";
 import { noToolsReason, openWebmcpFlag, WEBMCP_FLAG_URL, type NoToolsReason } from "@/lib/webmcp-state";
+import { HOW_IT_WORKS_URL } from "@/lib/help-links";
 
 type State =
   | { kind: "loading" }
@@ -91,10 +93,10 @@ export function Popup() {
         <div ref={contentRef}>
           {state.kind === "loading" && <LoadingSkeleton hidden={!showLoading} />}
           {state.kind === "ready" && <Abilities report={state.report} favIconUrl={tab?.favIconUrl} onRecheck={load} />}
-          {state.kind === "empty" && <Empty state={state} favIconUrl={tab?.favIconUrl} onRecheck={state.reason === "not-web" || state.reason === "insecure" ? undefined : load} onDiscover={() => open("/discover.html")} />}
+          {state.kind === "empty" && <Empty state={state} favIconUrl={tab?.favIconUrl} name={tab?.url ? displayName({ title: tab.title, indexKey: tab.url }) : undefined} onRecheck={state.reason === "not-web" || state.reason === "insecure" ? undefined : load} onDiscover={() => open("/discover.html")} />}
           {state.kind === "error" && (
             <div role="status" aria-label="Error: couldn't read this page" data-state="error" className="flex items-start gap-2.5 py-4">
-              {/* #22: same fixed mark as the empty states. */}
+              {/* #22: same neutral icon as the empty states with no site. */}
               <SiteIcon host="" />
               <div className="min-w-0 flex-1">
                 <div className="font-semibold">Couldn't read this page</div>
@@ -159,7 +161,7 @@ function Abilities({ report, favIconUrl, onRecheck }: { report: ExplainReport; f
   return (
     <section aria-label={`Abilities on ${bare(host)}`} data-state="ready">
       <header className="flex items-start gap-2.5 pb-2">
-        <SiteIcon host={host} src={favIconUrl} />
+        <SiteIcon host={host} name={displayName({ title: report.title, indexKey: report.url })} src={favIconUrl} />
         <div className="min-w-0 flex-1">
           <h1 className="text-sm font-semibold leading-tight">What more can I do here?</h1>
           <div className="truncate text-xs text-muted-foreground" data-testid="site-summary">{bare(host)} · {countLabel(c.tools, "WebMCP tool")}</div>
@@ -200,6 +202,7 @@ function AbilityRow({ ab, index, onToggle }: { ab: Ability; index: number; onTog
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
+  const openHowItWorks = async () => { await chrome.tabs.create({ url: HOW_IT_WORKS_URL }); if (!new URLSearchParams(location.search).has("view")) window.close(); };
   return (
     <li aria-label={`Ability: ${ab.title}, ${ab.label}`} data-testid="ability-row" data-label={ab.label}>
       <button
@@ -236,9 +239,12 @@ function AbilityRow({ ab, index, onToggle }: { ab: Ability; index: number; onTog
             </ul>
           )}
           <div className="min-w-0 max-w-full whitespace-pre-wrap rounded-md border bg-code p-2 text-[11.5px] leading-snug [overflow-wrap:anywhere]" data-testid="agent-prompt">{ab.example.prompt}</div>
-          <Button size="xs" variant="outline" onClick={copy} className="h-6 gap-1 px-2 text-[11px]" aria-label={`Copy agent prompt for ${ab.title}`}>
-            <CopyLabel copied={copied} label="Copy agent prompt" iconClassName="size-3" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="xs" variant="outline" onClick={copy} className="h-6 gap-1 px-2 text-[11px]" aria-label={`Copy agent prompt for ${ab.title}`}>
+              <CopyLabel copied={copied} label="Copy agent prompt" iconClassName="size-3" />
+            </Button>
+            <Button size="xs" variant="link" onClick={openHowItWorks} data-testid="how-it-works" className="h-auto px-0 py-0.5 text-[11px] text-muted-foreground underline">How does this work?</Button>
+          </div>
         </div>
       )}
     </li>
@@ -252,7 +258,7 @@ const EMPTY = {
   "no-tools": ["This site has no WebMCP tools yet", "WebMCP is on in your Chrome, but this page hasn't added any tools. Most sites haven't yet.", "Empty state: no WebMCP tools on this page"],
 } as const;
 
-function Empty({ state, favIconUrl, onRecheck, onDiscover }: { state: Extract<State, { kind: "empty" }>; favIconUrl?: string; onRecheck?: () => void; onDiscover: () => void }) {
+function Empty({ state, favIconUrl, name, onRecheck, onDiscover }: { state: Extract<State, { kind: "empty" }>; favIconUrl?: string; name?: string; onRecheck?: () => void; onDiscover: () => void }) {
   const [title, body, label] = EMPTY[state.reason];
   const [flagFailed, setFlagFailed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -264,7 +270,7 @@ function Empty({ state, favIconUrl, onRecheck, onDiscover }: { state: Extract<St
   };
   return (
     <div role="status" aria-label={label} data-state={`empty-${state.reason}`} className="flex items-start gap-2.5 py-4">
-      <SiteIcon host={state.host} src={state.host ? favIconUrl : undefined} />
+      <SiteIcon host={state.host} name={name} src={state.host ? favIconUrl : undefined} />
       <div className="min-w-0 flex-1">
         <div className="font-semibold">{title}</div>
         {state.host && <div className="truncate text-xs text-muted-foreground">{bare(state.host)}</div>}

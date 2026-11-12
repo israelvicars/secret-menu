@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { cacheExplain, candidateFrom, findSites, readCandidates, recordCandidate, traceStep } from "../lib/learn.mjs";
+import { cacheExplain, candidateFrom, findSites, readCandidates, readIndex, recordCandidate, traceStep } from "../lib/learn.mjs";
 
 test("explain cache feeds find_sites with no browser", () => {
   const home = mkdtempSync(join(tmpdir(), "secret-menu-learn-"));
   try {
     cacheExplain(home, { indexKey: "https://www.allbirds.com", verifiedAt: "2026-10-31T06:00:00Z", toolsDigest: "sha256:x", page: { title: "Allbirds", description: "Sustainable shoes" }, abilities: [{ title: "Search the store catalog", label: "safe", toolNames: ["search_catalog"] }] });
     cacheExplain(home, { indexKey: "https://radar.example", page: { title: "Radar" }, abilities: [{ title: "Look up an address", label: "safe", toolNames: ["geocode"] }] });
-    const hits = findSites(home, "search catalog for shoes");
+    const hits = findSites(home, "search catalog for shoes", { seed: [] });
     assert.equal(hits[0].site, "https://www.allbirds.com"); assert.equal(hits.length, 1);
     assert.equal(hits[0].verifiedAt, "2026-10-31T06:00:00Z");
   } finally { rmSync(home, { recursive: true, force: true }); }

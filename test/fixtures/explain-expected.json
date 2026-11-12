@@ -2,7 +2,7 @@
   "schema": "secret-menu.fixture-expected/v1",
   "fixture": "test/fixtures/explain.html",
   "url": "http://127.0.0.1:8765/explain.html",
-  "title": "Secret Menu explain fixture",
+  "title": "Test shop",
   "note": "Rows the popup shows for this fixture, in order. Generated from explain-tools.js with lib/explain.mjs; checked by test/fixture-expected.test.mjs.",
   "counts": {
     "tools": 14,

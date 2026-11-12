@@ -11,9 +11,9 @@ const run = (args, env = {}) => spawnSync(process.execPath, ["bin/secret-menu", 
 
 test("help table covers every CLI command and general help has the required sections", () => {
   const help = helpText("/tmp/secret-menu");
-  assert.equal(COMMANDS.length, 27);
+  assert.equal(COMMANDS.length, 28);
   for (const command of COMMANDS) assert.match(help, new RegExp(`\\b${command.name.replace("-", "\\-")}\\b`));
-  assert.match(help, /^🗝️ Secret Menu connects you and your agent to WebMCP tools across sites\./);
+  assert.match(help, /^🗝️ See the WebMCP tools a website offers, and let your agent use them as you\./);
   assert.match(help, /\nStart here:/);
   assert.match(help, /\nCommands:/);
 });

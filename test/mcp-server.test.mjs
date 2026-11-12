@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -37,6 +37,7 @@ test("MCP server exits after stdin closes", async () => {
 async function session(lines, extraArgs = [], env = {}) {
   const home = mkdtempSync(join(tmpdir(), "secret-menu-mcp-"));
   try {
+    if (env.__starterCleared) writeFileSync(join(home, "index-settings.json"), JSON.stringify({ schema: "secret-menu.index-settings/v1", starterCleared: true, clearedAt: new Date().toISOString() }));
     const child = spawn(process.execPath, ["bin/secret-menu", "mcp", ...extraArgs], { cwd: new URL("..", import.meta.url), env: { ...process.env, SECRET_MENU_HOME: home, ...env }, stdio: ["pipe", "pipe", "pipe"] });
     let stdout = ""; child.stdout.setEncoding("utf8"); child.stdout.on("data", (c) => { stdout += c; });
     child.stdin.end(lines.map((x) => JSON.stringify({ jsonrpc: "2.0", ...x })).join("\n") + "\n");
@@ -53,10 +54,16 @@ test("MCP lists the chaining tools with in/out descriptions", async () => {
   }
 });
 
+test("MCP descriptions and account prompts do not name Secret Menu Chrome", async () => {
+  const msgs = await session([{ id: 1, method: "tools/list", params: {} }]);
+  assert.ok(msgs[0].result.tools.every((tool) => !tool.description.includes("Secret Menu Chrome")));
+});
+
 test("list_recipes and find_sites work with no browser", async () => {
-  const msgs = await session([{ id: 1, method: "tools/call", params: { name: "list_recipes", arguments: {} } }, { id: 2, method: "tools/call", params: { name: "find_sites", arguments: { task: "shoes" } } }]);
+  const msgs = await session([{ id: 1, method: "tools/call", params: { name: "list_recipes", arguments: {} } }, { id: 2, method: "tools/call", params: { name: "find_sites", arguments: { task: "shoes" } } }], [], { __starterCleared: true });
   assert.equal(msgs.find((m) => m.id === 1).result.structuredContent.recipes[0].id, "compare-shopify");
-  assert.deepEqual(msgs.find((m) => m.id === 2).result.structuredContent.sites, []);
+  const found = msgs.find((m) => m.id === 2).result.structuredContent;
+  assert.deepEqual(found.sites, []); assert.equal(found.indexed, 0); assert.match(found.note, /local index is empty/);
 });
 
 test("read-only mode is announced in call_page_tool's description", async () => {

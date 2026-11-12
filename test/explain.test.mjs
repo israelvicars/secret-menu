@@ -57,6 +57,18 @@ test("guesses: read names with spend inputs, unknown names, and sign-in wording"
   assert.deepEqual([named.signIn, named.signInSource, named.signInConfidence], [true, "guess", "low"]);
 });
 
+test("profile only guesses sign-in for self-reference names", () => {
+  const captain = T("get-captain-profile", "Look up one captain by their profile slug: bio, years of experience, company, home port, rating and recent reviews. Use when someone asks about a specific captain or wants to compare captains before booking.", { readOnlyHint: true }, obj({ captainSlug: { type: "string" } }, ["captainSlug"]));
+  for (const name of ["get_profile", "get_my_profile", "get_user_profile", "get_customer_profile", "view_current_profile"]) assert.equal(classifyTool(T(name, "", { readOnlyHint: true })).label, "needs sign-in", name);
+  for (const name of ["get-captain-profile", "get_ucp_profile", "get_seller_profile", "get_artist_profile"]) assert.equal(classifyTool({ ...captain, name }).label, "safe", name);
+});
+
+test("public fishing tools remain safe", () => {
+  const tools = ["search-trips", "get-trip-details", "get-captain-profile", "explain-trip-cost", "list-trip-types"].map((name) => T(name, name === "get-captain-profile" ? "Look up one captain by their profile slug: bio, years of experience, company, home port, rating and recent reviews. Use when someone asks about a specific captain or wants to compare captains before booking." : "Public information about fishing trips.", { readOnlyHint: true }));
+  const r = explainTools(tools, { url: "https://reelezfishing.com/" });
+  assert.equal(r.counts.signIn, 0); assert.ok(r.abilities.flatMap((a) => a.tools).every((t) => t.label === "safe"));
+});
+
 test("ability titles humanize acronyms and preserve singular account nouns", () => {
   const profile = explainTools([T("get_ucp_profile", "Your profile.", { readOnlyHint: true })], { url: "https://account.example/" });
   assert.equal(profile.abilities[0].title, "See your UCP profile");
@@ -80,6 +92,8 @@ test("explainTools groups a shop into a few abilities with a header", () => {
   assert.equal(r.abilities[0].labelFrom, "guessed");
   assert.equal(r.abilities[0].example.command, "./bin/secret-menu call search_numbers --tab 7 --arg 'keyword=<keyword>'");
   assert.match(r.abilities[3].example.prompt, /wait for my yes; never call purchase_number without it\. Stop before confirming\.$/);
+  assert.doesNotMatch(r.abilities[1].example.prompt, /Secret Menu Chrome/);
+  assert.match(r.abilities[1].example.prompt, /my Chrome/);
   for (const i of [2, 3, 4]) assert.equal(r.abilities[i].example.command, null, "no runnable command for abilities that change or spend");
   assert.match(r.verifiedAt, /^\d{4}-\d\d-\d\dT/); assert.equal(r.indexKey, "https://numbers.example"); assert.match(r.toolsDigest, /^sha256:[0-9a-f]{16}$/);
   assert.equal(r.calledPageTools, 0);
@@ -232,13 +246,25 @@ test("view-only changes, data changes and spending are separate labels", () => {
   assert.ok(r.abilities.find((a) => a.label === "changes the view").example.command, "view changes keep a runnable example");
 });
 
-test("a read-sounding tool the site leaves non-read-only is a guess, never 'from site hint'", () => {
+test("a read-sounding tool the site leaves non-read-only follows the conservative site hint", () => {
   const r = explainTools([
     { name: "get_product", description: "Get a product", annotations: { readOnlyHint: false } },
     { name: "show_variant", description: "Show a variant", annotations: { readOnlyHint: false } },
     { name: "add_to_cart", description: "Add to cart", annotations: { readOnlyHint: false } },
   ], { url: "https://shop.example/" });
-  for (const ab of r.abilities) for (const t of ab.tools) if (t.name !== "add_to_cart") assert.equal(t.source, "guess", t.name);
+  for (const ab of r.abilities) for (const t of ab.tools) if (t.name !== "add_to_cart") assert.equal(t.name === "show_variant" ? "guess" : "hint", t.source, t.name);
   const cart = r.abilities.find((ab) => ab.toolNames.includes("add_to_cart"));
   assert.equal(cart.label, "changes data"); assert.equal(cart.labelFrom, "from site hint"); assert.equal(cart.example.command, null);
+});
+
+test("non-read-only labels need view evidence", () => {
+  const yahoo = classifyTool({ name: "product_search", description: "Search products by keywords", annotations: { readOnlyHint: false, consequentialHint: false } });
+  assert.equal(yahoo.label, "changes data"); assert.equal(yahoo.source, "hint");
+  const browse = classifyTool({ name: "browse_store", description: "Browse OR navigate to store collections", annotations: { readOnlyHint: false, consequentialHint: false } });
+  const product = classifyTool({ name: "get_product", description: "Get product details, OR navigate the browser to the product page", annotations: { readOnlyHint: false, consequentialHint: false } });
+  assert.equal(browse.label, "changes the view"); assert.equal(product.label, "changes the view");
+  const viewport = classifyTool({ name: "coinranking_prochart_set_viewport", description: "Zoom or pan the chart to a time window. This moves the view only", annotations: { readOnlyHint: false, consequentialHint: false } }, { strip: 2 });
+  assert.equal(viewport.label, "changes the view");
+  const updateCart = classifyTool({ name: "update_cart", description: "Update the cart, then shows it on the page", annotations: { readOnlyHint: false } });
+  assert.equal(updateCart.label, "changes data");
 });

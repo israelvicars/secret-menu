@@ -1,0 +1,386 @@
+[
+  {
+    "schema": "secret-menu.index/v1",
+    "indexKey": "https://reelezfishing.com",
+    "verifiedAt": "2026-11-12T06:47:22.386Z",
+    "toolsDigest": "sha256:d7f512ef6baf5d62",
+    "title": "Book Your Perfect Fishing Charter | ReelEz Fishing",
+    "description": "Connect with professional captains for unforgettable fishing adventures. Compare real openings and book online.",
+    "counts": {
+      "tools": 5,
+      "safe": 5,
+      "view": 0,
+      "signIn": 0,
+      "changes": 0,
+      "spends": 0
+    },
+    "abilities": [
+      {
+        "title": "Search trips, see captain profile and see trip details (+2 more)",
+        "label": "safe",
+        "toolNames": [
+          "explain-trip-cost",
+          "get-captain-profile",
+          "get-trip-details",
+          "list-trip-types",
+          "search-trips"
+        ]
+      }
+    ],
+    "source": "built in",
+    "builtIn": true
+  },
+  {
+    "schema": "secret-menu.index/v1",
+    "indexKey": "https://www.allbirds.com",
+    "verifiedAt": "2026-11-12T06:46:37.988Z",
+    "toolsDigest": "sha256:cb9ca9deb2f1f9da",
+    "title": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
+    "description": "Allbirds: The world’s most comfortable shoes, flats, and clothing made with natural materials like merino wool and eucalyptus. FREE shipping & returns.",
+    "counts": {
+      "tools": 12,
+      "safe": 5,
+      "view": 2,
+      "signIn": 0,
+      "changes": 4,
+      "spends": 1
+    },
+    "abilities": [
+      {
+        "title": "Search catalog, see cart and see UCP profile (+1 more)",
+        "label": "safe",
+        "toolNames": [
+          "ask_business",
+          "get_cart",
+          "get_ucp_profile",
+          "search_catalog"
+        ]
+      },
+      {
+        "title": "Show variant",
+        "label": "safe",
+        "toolNames": [
+          "show_variant"
+        ]
+      },
+      {
+        "title": "Browse store and get product",
+        "label": "changes the view",
+        "toolNames": [
+          "browse_store",
+          "get_product"
+        ]
+      },
+      {
+        "title": "Cancel cart, create cart and manage orders (+1 more)",
+        "label": "changes data",
+        "toolNames": [
+          "cancel_cart",
+          "create_cart",
+          "manage_orders",
+          "update_cart"
+        ]
+      },
+      {
+        "title": "Proceed to checkout",
+        "label": "spends money",
+        "toolNames": [
+          "proceed_to_checkout"
+        ]
+      }
+    ],
+    "source": "built in",
+    "builtIn": true
+  },
+  {
+    "schema": "secret-menu.index/v1",
+    "indexKey": "https://www.glossier.com",
+    "verifiedAt": "2026-11-12T06:46:42.695Z",
+    "toolsDigest": "sha256:cb9ca9deb2f1f9da",
+    "title": "Glossier",
+    "description": "Glossier",
+    "counts": {
+      "tools": 12,
+      "safe": 5,
+      "view": 2,
+      "signIn": 0,
+      "changes": 4,
+      "spends": 1
+    },
+    "abilities": [
+      {
+        "title": "Search catalog, see cart and see UCP profile (+1 more)",
+        "label": "safe",
+        "toolNames": [
+          "ask_business",
+          "get_cart",
+          "get_ucp_profile",
+          "search_catalog"
+        ]
+      },
+      {
+        "title": "Show variant",
+        "label": "safe",
+        "toolNames": [
+          "show_variant"
+        ]
+      },
+      {
+        "title": "Browse store and get product",
+        "label": "changes the view",
+        "toolNames": [
+          "browse_store",
+          "get_product"
+        ]
+      },
+      {
+        "title": "Cancel cart, create cart and manage orders (+1 more)",
+        "label": "changes data",
+        "toolNames": [
+          "cancel_cart",
+          "create_cart",
+          "manage_orders",
+          "update_cart"
+        ]
+      },
+      {
+        "title": "Proceed to checkout",
+        "label": "spends money",
+        "toolNames": [
+          "proceed_to_checkout"
+        ]
+      }
+    ],
+    "source": "built in",
+    "builtIn": true
+  },
+  {
+    "schema": "secret-menu.index/v1",
+    "indexKey": "https://www.awaytravel.com",
+    "verifiedAt": "2026-11-12T06:46:48.307Z",
+    "toolsDigest": "sha256:cb9ca9deb2f1f9da",
+    "title": "Away: Built for modern travel",
+    "description": "Thoughtfully designed travel essentials that make every journey more seamless. Shop luggage, bags, and accessories built for modern travel.",
+    "counts": {
+      "tools": 12,
+      "safe": 5,
+      "view": 2,
+      "signIn": 0,
+      "changes": 4,
+      "spends": 1
+    },
+    "abilities": [
+      {
+        "title": "Search catalog, see cart and see UCP profile (+1 more)",
+        "label": "safe",
+        "toolNames": [
+          "ask_business",
+          "get_cart",
+          "get_ucp_profile",
+          "search_catalog"
+        ]
+      },
+      {
+        "title": "Show variant",
+        "label": "safe",
+        "toolNames": [
+          "show_variant"
+        ]
+      },
+      {
+        "title": "Browse store and get product",
+        "label": "changes the view",
+        "toolNames": [
+          "browse_store",
+          "get_product"
+        ]
+      },
+      {
+        "title": "Cancel cart, create cart and manage orders (+1 more)",
+        "label": "changes data",
+        "toolNames": [
+          "cancel_cart",
+          "create_cart",
+          "manage_orders",
+          "update_cart"
+        ]
+      },
+      {
+        "title": "Proceed to checkout",
+        "label": "spends money",
+        "toolNames": [
+          "proceed_to_checkout"
+        ]
+      }
+    ],
+    "source": "built in",
+    "builtIn": true
+  },
+  {
+    "schema": "secret-menu.index/v1",
+    "indexKey": "https://guavanumbers.com",
+    "verifiedAt": "2026-11-12T06:46:52.481Z",
+    "toolsDigest": "sha256:d4181587950d4816",
+    "title": "Vanity Number Lookup: Get a Memorable Phone Number - Guava Numbers",
+    "description": "Search a keyword, get a memorable phone number like (855) 900-CASA. Calls forward to your phone, texts to your email. $9/month, 100 minutes included.",
+    "counts": {
+      "tools": 15,
+      "safe": 3,
+      "view": 0,
+      "signIn": 5,
+      "changes": 6,
+      "spends": 1
+    },
+    "abilities": [
+      {
+        "title": "Search numbers, get a quote and see plan info",
+        "label": "safe",
+        "toolNames": [
+          "get_plan_info",
+          "get_quote",
+          "search_numbers"
+        ]
+      },
+      {
+        "title": "See your account status, numbers, receipt and invoices",
+        "label": "needs sign-in",
+        "toolNames": [
+          "get_account_status",
+          "get_number",
+          "get_receipt",
+          "list_invoices",
+          "list_numbers"
+        ]
+      },
+      {
+        "title": "Cancel number, reactivate number and set forwarding",
+        "label": "changes data",
+        "toolNames": [
+          "cancel_number",
+          "reactivate_number",
+          "set_forwarding"
+        ]
+      },
+      {
+        "title": "Purchase number",
+        "label": "spends money",
+        "toolNames": [
+          "purchase_number"
+        ]
+      },
+      {
+        "title": "Sign in or out",
+        "label": "changes data",
+        "toolNames": [
+          "logout",
+          "request_login_code",
+          "verify_login_code"
+        ]
+      }
+    ],
+    "source": "built in",
+    "builtIn": true
+  },
+  {
+    "schema": "secret-menu.index/v1",
+    "indexKey": "https://coinranking.com",
+    "verifiedAt": "2026-11-12T06:47:08.010Z",
+    "toolsDigest": "sha256:eeaa4911ea3e1467",
+    "title": "Bitcoin (BTC) Price Chart - Pro Drawing & TA | Coinranking",
+    "description": "Track live Bitcoin price with Coinranking's Pro Chart. Use advanced drawing tools and technical analysis on this interactive BTC price chart.",
+    "counts": {
+      "tools": 21,
+      "safe": 12,
+      "view": 4,
+      "signIn": 0,
+      "changes": 5,
+      "spends": 0
+    },
+    "abilities": [
+      {
+        "title": "See series, see stats and see view (+8 more)",
+        "label": "safe",
+        "toolNames": [
+          "coinranking_prochart_export",
+          "coinranking_prochart_get_series",
+          "coinranking_prochart_get_stats",
+          "coinranking_prochart_get_view",
+          "coinranking_prochart_get_viewport",
+          "coinranking_prochart_list_charts",
+          "coinranking_prochart_list_drawings",
+          "coinranking_prochart_list_history",
+          "coinranking_prochart_list_slots",
+          "coinranking_prochart_resolve_subject",
+          "coinranking_prochart_share_link"
+        ]
+      },
+      {
+        "title": "Navigate",
+        "label": "safe",
+        "toolNames": [
+          "coinranking_prochart_navigate"
+        ]
+      },
+      {
+        "title": "Compare, set active slot and set layout (+1 more)",
+        "label": "changes the view",
+        "toolNames": [
+          "coinranking_prochart_compare",
+          "coinranking_prochart_set_active_slot",
+          "coinranking_prochart_set_layout",
+          "coinranking_prochart_set_viewport"
+        ]
+      },
+      {
+        "title": "Configure, draw and history (+2 more)",
+        "label": "changes data",
+        "toolNames": [
+          "coinranking_prochart_configure",
+          "coinranking_prochart_draw",
+          "coinranking_prochart_history",
+          "coinranking_prochart_save",
+          "coinranking_prochart_set_sync"
+        ]
+      }
+    ],
+    "source": "built in",
+    "builtIn": true
+  },
+  {
+    "schema": "secret-menu.index/v1",
+    "indexKey": "https://docs.discord.com",
+    "verifiedAt": "2026-11-12T06:47:12.288Z",
+    "toolsDigest": "sha256:e6bc9b31755f9c77",
+    "title": "Discord Developer Platform - Documentation - Discord",
+    "description": "Build bots and integrations on Discord, or connect your game with rich presence, voice chat, and more.",
+    "counts": {
+      "tools": 5,
+      "safe": 5,
+      "view": 0,
+      "signIn": 0,
+      "changes": 0,
+      "spends": 0
+    },
+    "abilities": [
+      {
+        "title": "Search docs, see site overview and read (+1 more)",
+        "label": "safe",
+        "toolNames": [
+          "get_site_overview",
+          "read_page",
+          "read_skill",
+          "search_docs"
+        ]
+      },
+      {
+        "title": "Navigate page",
+        "label": "safe",
+        "toolNames": [
+          "navigate_page"
+        ]
+      }
+    ],
+    "source": "built in",
+    "builtIn": true
+  }
+]

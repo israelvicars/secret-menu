@@ -18,13 +18,16 @@ It doesn't read cookies, passwords, form contents, your browsing history or othe
 ## What it stores
 
 **In the browser:**
-- `chrome.storage.local`: your theme choice (Light, Dark or System). The extension's own pages also mirror this choice in their `localStorage`.
+- `chrome.storage.local`: your theme choice (Light, Dark or System), and whether you hid the built-in starter sites in Discover. The extension's own pages also mirror this choice in their `localStorage`.
 - `chrome.storage.session`: the result of the last "open" action from the on-page badge. It is cleared when the browser closes.
+
+**Built into the extension and the npm package:** a short starter list of known WebMCP sites (each site's origin, title, description, tool names, ability titles, tool counts and the date it was checked). It is the same for everyone and records nothing about you.
 
 **On your computer, only once you install the optional helper (`npx secret-menu setup`):**
 
 Everything is under `~/.secret-menu/` in your home folder:
 - `index/<site>.json`: the **local index** of sites you or your agent have explained (with `secret-menu explain` or the agent's `explain_page` and `open_site`). It holds each site's origin, title, description, tool names, ability titles and tool counts. It does not hold tool results or the values you or your agent typed.
+- `index-settings.json`: whether you cleared the built-in starter list (`secret-menu index clear`).
 - `recipes/candidates.json`: sequences of tool names that worked together, with the sites and argument **names** (not values), so repeated tasks can be suggested as recipes.
 - `audit.jsonl`: written only if you turn on the safety audit. Each tool call gets one line:
   - time, caller, site and URL;

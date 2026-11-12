@@ -167,6 +167,9 @@ test("setup CLI writes launcher + manifest under the temp HOME, is idempotent, a
     assert.ok(existsSync(join(sb.data, "native-host", "setup", "app", "lib", "core.mjs")));
     assert.match(r.stdout, /Connect your agent:/);
     assert.match(r.stdout, /secret-menu", "mcp"/);
+    assert.match(r.stdout, /Claude Code \(every project\): claude mcp add --scope user secret-menu -- npx -y secret-menu mcp/);
+    assert.match(r.stdout, /Codex: codex mcp add secret-menu -- npx -y secret-menu mcp/);
+    assert.match(r.stdout, /Next: install the extension.*chromewebstore\.google\.com\/detail\/ldijmoknbnamjlegbeplefpmhhfmjakh/s);
     assert.match(r.stdout, new RegExp(`wrote\\s+${manifestPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
     const again = cli(["setup", "--extension-id", DUMMY], sb);
     assert.equal(again.status, 0, again.stderr);
@@ -241,6 +244,7 @@ test("doctor: fails before setup with a fix, passes after setup with a live brid
     assert.match(noBridge.stdout, /^ok   Launcher's Node exists/m);
     assert.match(noBridge.stdout, /^ok   Manifest allows extension/m);
     assert.match(noBridge.stdout, /^FAIL Bridge reachable .*no socket file/m);
+    assert.match(noBridge.stdout, /fix: Open Chrome with the Secret Menu extension on\. Not installed\? https:\/\/chromewebstore\.google\.com\/detail\/ldijmoknbnamjlegbeplefpmhhfmjakh/);
     const wrongId = cli(["doctor", "--extension-id", "d".repeat(32)], sb);
     assert.match(wrongId.stdout, /^FAIL Manifest allows extensions d{32}/m);
     assert.match(wrongId.stdout, /setup --extension-id d{32}/);

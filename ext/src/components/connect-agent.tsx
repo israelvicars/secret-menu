@@ -25,12 +25,13 @@ export function ConnectAgent({ why, compact = false }: { why?: string; compact?:
       {!compact && <p className="text-muted-foreground">{why}</p>}
       {(!compact || expanded) && <ol id={compact ? stepsId : undefined} className={compact ? "mt-2.5 list-decimal space-y-1.5 pl-5 text-muted-foreground" : "list-decimal space-y-1.5 pl-5 text-muted-foreground"}>
         <li>
-          <div>In a terminal, run:</div>
+          <div>In a terminal (Node 22 or newer), run:</div>
           <CommandRow command={SETUP_COMMAND} label="Copy setup command" />
         </li>
         <li>
           <div>Paste the config that setup prints into your agent's MCP settings (for example Claude Desktop → Settings → Developer → Edit Config, or Cursor → Settings → MCP). If it asks for a command, use:</div>
           <CommandRow command={MCP_COMMAND} label="Copy MCP command" />
+          <div className="text-[11px] text-muted-foreground"><code className="font-mono">Claude Code (every project): claude mcp add --scope user secret-menu -- npx -y secret-menu mcp</code><br /><code className="font-mono">Codex: codex mcp add secret-menu -- npx -y secret-menu mcp</code></div>
         </li>
         <li>Reopen this page.</li>
       </ol>}

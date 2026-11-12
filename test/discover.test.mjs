@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { categorize, directory, displayName, recommend, searchCards, showRecommended, siteCards, CATEGORIES } from "../lib/discover.mjs";
+import { categorize, directory, displayName, formatVerifiedAt, monogram, recommend, searchCards, showRecommended, siteCards, CATEGORIES } from "../lib/discover.mjs";
 
 const shop = (host, title, verifiedAt, tools = 12) => ({ schema: "secret-menu.index/v1", indexKey: `https://${host}`, verifiedAt, title, description: null, counts: { tools }, abilities: [
   { title: "Search catalog and see cart", label: "safe", toolNames: ["search_catalog", "get_cart"] },
@@ -14,10 +14,37 @@ test("categorize: Shopify-style tools are Shopping; says it's a guess", () => {
   assert.equal(categorize({ abilities: [{ title: "Frobnicate", toolNames: ["frobnicate"] }] }).category, "Other");
 });
 
-test("displayName trims the marketing tail, falls back to host", () => {
+test("displayName uses a brand-like title segment and otherwise falls back to host", () => {
   assert.equal(displayName({ title: "Allbirds: Comfortable, Sustainable Shoes & Apparel", indexKey: "https://www.allbirds.com" }), "Allbirds");
   assert.equal(displayName({ title: "Glossier | Skincare", indexKey: "https://www.glossier.com" }), "Glossier");
+  assert.equal(displayName({ title: "Away", indexKey: "https://www.awaytravel.com" }), "Away");
+  assert.equal(displayName({ title: "Discord Developer Platform", indexKey: "https://docs.discord.com" }), "docs.discord.com");
+  assert.equal(displayName({ title: "Book Your Perfect Fishing Charter", indexKey: "https://reelezfishing.com" }), "reelezfishing.com");
+  assert.equal(displayName({ title: "Secret Menu explain fixture", indexKey: "http://127.0.0.1:8765/explain.html" }), "Test shop");
+  assert.equal(displayName({ title: "Test shop", indexKey: "http://localhost:8765/explain.html" }), "Test shop");
   assert.equal(displayName({ title: null, indexKey: "https://www.awaytravel.com" }), "awaytravel.com");
+});
+
+test("monogram returns the first alphanumeric character and a stable host tone", () => {
+  assert.deepEqual(monogram("Allbirds", "www.allbirds.com"), { letter: "A", tone: 3 });
+  assert.deepEqual(monogram("—", "docs.discord.com"), { letter: "D", tone: 0 });
+  assert.deepEqual(monogram("", "127.0.0.1"), { letter: "", tone: 5 });
+  assert.deepEqual(monogram("Allbirds", "www.allbirds.com"), monogram("Allbirds", "www.allbirds.com"));
+});
+
+test("tiles never show a digit for IP or localhost hosts: the name's first letter, else a globe (empty letter)", () => {
+  const name = displayName({ title: "Test shop", indexKey: "http://127.0.0.1:8765/explain.html" });
+  assert.equal(monogram(name, "127.0.0.1:8765").letter, "T");
+  assert.equal(monogram(displayName({ title: "Secret Menu explain fixture", indexKey: "http://127.0.0.1:8765/explain.html" }), "127.0.0.1:8765").letter, "T");
+  assert.equal(monogram(displayName({ title: null, indexKey: "http://127.0.0.1:8765/" }), "127.0.0.1:8765").letter, "");
+  assert.equal(monogram("", "localhost:3000").letter, "");
+  assert.equal(monogram("", "[::1]:8080").letter, "");
+  assert.equal(monogram("Dev app", "localhost:3000").letter, "D");
+  assert.equal(monogram("1password.com", "1password.com").letter, "1", "real domains keep their first character");
+});
+
+test("verified dates use the Discover meta format", () => {
+  assert.equal(formatVerifiedAt("2026-11-12T12:00:00Z"), "Nov 12, 2026");
 });
 
 test("directory: only real index entries, top by tool count, empty categories listed", () => {

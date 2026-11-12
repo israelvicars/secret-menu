@@ -49,17 +49,19 @@ Then reload the extension (or restart Chrome). On stable Chrome, also turn on `c
 
 ## What you get from each part
 
-- **Extension only:** an in-page badge on pages that have WebMCP tools, and a toolbar popup that explains them as abilities (safe, changes the view, needs sign-in, changes data, spends money), with the real tool names and a ready-to-copy agent prompt. The popup only reads tools; it never calls them. Before setup, Discover and Hand off show a "Connect your agent" step.
-- **Extension plus setup:** your agent sees the same tools and labels you do, and its calls run as you on sites you're signed in to. The Hand off page names the page's real tools in a prompt for your agent, and Discover lists the sites in your local index.
-- **The MCP server alone** starts without a browser, but then only `find_sites` and `list_recipes` work, from data already on your machine.
+The short version is the README table, [Two parts, use either or both](../README.md#two-parts-use-either-or-both). The details:
+
+- **Extension only:** an in-page badge on pages that have WebMCP tools, and a toolbar popup that explains them as abilities (safe, changes the view, needs sign-in, changes data, spends money), with the real tool names and a ready-to-copy agent prompt. The popup only reads tools; it never calls them. Before setup, Discover shows the built-in list with a "Connect your agent" step, and Hand off shows that step.
+- **Extension plus setup:** your agent sees the same tools and labels you do, and its calls run as you on sites you're signed in to. The Hand off page names the page's real tools in a prompt for your agent, and Discover lists the sites in your local index, plus the built-in list.
+- **The MCP server alone** starts without a browser, but then only `find_sites` and `list_recipes` work, from data already on your machine. `find_sites` searches the built-in list until you explain more.
 
 ## The extension
 
 - **Badge:** a small in-page badge appears only on pages that have tools. Click it to open the popup, or press × to dismiss it.
 - **Popup:** each ability shows a title and a label. Expand a row to see the full title, its tools, notes and a ready-to-copy agent prompt. **Re-check** reads the tools again. The popup is read-only and never calls page tools.
-- **Before setup:** the extension works on its own; Discover and Hand off show a "Connect your agent" step with `npx secret-menu setup`.
+- **Before setup:** the extension works on its own; Discover shows the built-in list, and Discover and Hand off show a "Connect your agent" step with `npx secret-menu setup`.
 - **Hand off:** builds an agent prompt from the page's real tools, grouped by what they let you do. Changing data and spending money stay off unless you switch them on. "Run in agent" isn't built yet, so copy the prompt into an agent that has Secret Menu connected.
-- **Discover:** lists the sites in your local index.
+- **Discover:** lists the sites in your local index, plus the built-in list.
 - **Theme:** one button cycles Light, Dark and System.
 
 ## The test Chrome

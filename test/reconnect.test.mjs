@@ -15,7 +15,7 @@ test("reconnects after the host goes away, with backoff, and resubscribes", asyn
     connect: async (opts) => {
       calls.push(opts.reconnect);
       const step = plan[n++];
-      if (step === "down") throw new Error("Secret Menu is not running (no bridge socket).");
+      if (step === "down") throw new Error("Can't reach Chrome. Make sure Chrome is open with the Secret Menu extension, and that you've run npx secret-menu setup once. npx secret-menu doctor shows what's missing.");
       return step();
     },
     onState: (s) => states.push(s.state),

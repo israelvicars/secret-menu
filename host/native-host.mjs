@@ -7,7 +7,7 @@ import { POLICY_PATH } from "./paths.mjs";
 // The audit log is opt-in (`secret-menu safety on`); an unreadable policy file keeps auditing on.
 const auditOn = () => { try { return loadPolicy(POLICY_PATH).safety.audit === true; } catch { return true; } };
 import { canonical, sha256, unwrapResult } from "../lib/core.mjs";
-import { readIndex } from "../lib/learn.mjs";
+import { readIndex, starterCleared } from "../lib/learn.mjs";
 
 mkdirSync(RUN_DIR, { recursive: true, mode: 0o700 }); chmodSync(RUN_DIR, 0o700); mkdirSync(DATA_HOME, { recursive: true, mode: 0o700 });
 const log = (...a) => { try { appendFileSync(HOST_LOG, `${new Date().toISOString()} ${a.join(" ")}\n`); } catch {} };
@@ -30,7 +30,7 @@ function onExtensionMessage(msg) {
   // methods listed here, and only the explain index the CLI already writes.
   if (msg.type === "host_request") {
     const answer = (body) => sendNative({ type: "host_response", id: msg.id, ...body });
-    if (msg.method === "index_list") { try { answer({ result: { home: DATA_HOME, entries: readIndex(DATA_HOME) } }); } catch (e) { answer({ error: String(e?.message ?? e) }); } }
+    if (msg.method === "index_list") { try { answer({ result: { home: DATA_HOME, entries: readIndex(DATA_HOME), starterCleared: starterCleared(DATA_HOME) } }); } catch (e) { answer({ error: String(e?.message ?? e) }); } }
     else answer({ error: `Unknown host method ${msg.method}` });
     return;
   }

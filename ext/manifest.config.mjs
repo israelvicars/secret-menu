@@ -12,6 +12,7 @@ export function buildManifest({ store = false } = {}) {
   return {
     name: "Secret Menu for WebMCP",
     description: "See the WebMCP tools a website offers, and let your agent use them as you.",
+    externally_connectable: { matches: ["https://trysecretmenu.dev/*"] },
     minimum_chrome_version: "155",
     permissions: PERMISSIONS,
     host_permissions: HOST_PERMISSIONS,

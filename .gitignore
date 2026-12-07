@@ -9,3 +9,5 @@ ext/.wxt
 *.crx
 evidence/
 node_modules/
+
+.vercel

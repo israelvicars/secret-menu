@@ -1,3 +1,4 @@
+import { createOnboardingListener } from "@/bridge/onboarding-api.js";
 import { startBridge } from "@/bridge/background.js";
 import { createPopupListener } from "@/bridge/popup-api.js";
 import { createBadgeListener, LAST_OPEN_KEY } from "@/bridge/badge-api.js";
@@ -8,6 +9,10 @@ export default defineBackground({
     // WXT emits the content script here; background.js re-injects it from this path when a tab
     // predates the extension (same fallback as before, new location).
     const bridge = startBridge({ contentScriptFile: "content-scripts/content.js" });
+    chrome.runtime.onMessageExternal.addListener(createOnboardingListener(() => ({
+      extensionVersion: chrome.runtime.getManifest().version,
+      helperConnected: bridge.helperConnected(),
+    })));
     // Extension pages: a tab's tools (same handle() as the CLI) and the local explain index (from the host).
     const pageHandle = (method: string, params: Record<string, unknown>) =>
       method === "index_list" ? bridge.hostRequest("index_list") : bridge.handle(method, params);

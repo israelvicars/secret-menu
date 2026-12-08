@@ -101,7 +101,7 @@ function SiteRow({ c }: { c: SiteCard }) {
   const tools = n?.tools == null ? "? tools" : countLabel(n.tools, "tool");
   const host = c.host.replace(/^www\./, "");
   return (
-    <li className="flex items-center gap-3 py-2.5" aria-label={`Site: ${c.name}, ${tools}`} data-testid="site-row">
+    <li className="flex items-start gap-3 py-2.5" aria-label={`Site: ${c.name}, ${tools}`} data-testid="site-row">
       <SiteIcon host={c.host} name={c.name} size="sm" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">

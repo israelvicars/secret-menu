@@ -203,6 +203,11 @@ function AbilityRow({ ab, index, onToggle }: { ab: Ability; index: number; onTog
     setTimeout(() => setCopied(false), 1500);
   };
   const openHowItWorks = async () => { await chrome.tabs.create({ url: HOW_IT_WORKS_URL }); if (!new URLSearchParams(location.search).has("view")) window.close(); };
+  const basisOf = (t: Ability["tools"][number]) => (t.source === "hint" ? "from site hint" : `guessed, ${t.confidence} confidence`);
+  // Same basis (and same notes) for every tool in the group: say it once instead of once per tool.
+  const shared = ab.tools.length > 1 && new Set(ab.tools.map(basisOf)).size === 1;
+  const sameNotes = shared && new Set(ab.tools.map((t) => t.notes.join("; "))).size === 1;
+  const groupNotes = ab.tools[0]?.notes.join("; ") ?? "";
   return (
     <li aria-label={`Ability: ${ab.title}, ${ab.label}`} data-testid="ability-row" data-label={ab.label}>
       <button
@@ -230,10 +235,11 @@ function AbilityRow({ ab, index, onToggle }: { ab: Ability; index: number; onTog
           </div>
           {ab.tools.some((t) => t.notes.length || t.source !== "hint") && (
             <ul className="space-y-0.5" aria-label="Notes">
-              {ab.tools.map((t) => (
+              {shared && <li className="min-w-0 text-[12px] leading-snug text-muted-foreground" data-testid="basis-shared">{ab.tools.length === 2 ? "Both tools" : `All ${ab.tools.length} tools`}: {basisOf(ab.tools[0]!)}{sameNotes && groupNotes ? ` · ${groupNotes}` : ""}</li>}
+              {ab.tools.filter((t) => !sameNotes && (!shared || t.notes.length)).map((t) => (
                 <li key={t.name} className="min-w-0 text-[12px] leading-snug text-muted-foreground">
-                  <span title={t.name} className="break-all font-mono text-foreground">{t.name}</span>: {t.source === "hint" ? "from site hint" : `guessed, ${t.confidence} confidence`}
-                  {t.notes.length ? ` · ${t.notes.join("; ")}` : ""}
+                  <span title={t.name} className="break-all font-mono text-foreground">{t.name}</span>:{shared ? "" : ` ${basisOf(t)}`}
+                  {t.notes.length ? `${shared ? " " : " · "}${t.notes.join("; ")}` : ""}
                 </li>
               ))}
             </ul>

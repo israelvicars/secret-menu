@@ -293,5 +293,5 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 });
 
 connect();
-return { handle, hostRequest }; // for popup-api.js (read-only methods only)
+return { handle, hostRequest, helperConnected: () => Boolean(port && hostSeen) }; // for popup-api.js (read-only methods only)
 }

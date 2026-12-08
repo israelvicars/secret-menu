@@ -1,8 +1,8 @@
 # Secret Menu privacy policy
 
-_Effective November 4, 2026. Applies to the Secret Menu Chrome extension and the `secret-menu` npm package._
+_Effective December 7, 2026. Applies to the Secret Menu Chrome extension and the `secret-menu` npm package._
 
-**Short version:** Secret Menu works only on your computer. It has no servers, no accounts, no analytics and no telemetry. It doesn't send what it reads anywhere. The one exception is when your own AI agent asks it to: it then passes page tools to that agent through a helper that runs on your computer.
+**Short version:** Secret Menu works only on your computer. It has no servers, no accounts, no analytics and no telemetry. It doesn't send what it reads anywhere. The tutorial at trysecretmenu.dev can also read the extension version and whether the local helper has responded, as described below. When your own AI agent asks it to: it then passes page tools to that agent through a helper that runs on your computer.
 
 ## What the extension reads
 
@@ -14,6 +14,17 @@ On http and https pages, the extension's content scripts read:
 It doesn't read cookies, passwords, form contents, your browsing history or other tabs in the background. It also doesn't read page text beyond the context listed above.
 
 **Calling tools.** The extension calls a page's WebMCP tools only when you ask it to, or when your local agent does through the helper described below. A tool call is the site's own code running in your signed-in session, so it can do what the site's tool does, such as search, add to cart or check out. Secret Menu sorts each tool as read-only, sign-in, changes data or spends money. Through its optional safety settings, it can ask you before risky calls.
+
+## Tutorial connection check
+
+Only the top-level page at `https://trysecretmenu.dev` can request a connection
+status. The extension returns its version and one boolean indicating whether
+its current local helper connection has received a message. It returns no tab
+information, tool lists, page content, identifiers, or account details. This
+endpoint cannot execute tools, open tabs, or forward requests to the helper.
+The tutorial displays the response in your browser and does not send it to a
+server. The tutorial itself is hosted on Vercel; ordinary page requests reach
+that hosting service. Fonts are served with the page, and no analytics are added.
 
 ## What it stores
 
@@ -46,7 +57,7 @@ The optional helper is a small Node.js program that Chrome starts through native
 
 ## What leaves your computer
 
-- **Secret Menu sends nothing anywhere.** There are no network requests in the extension, the helper or the CLI: no `fetch`, XHR, WebSocket, beacon or analytics code. It has no telemetry, crash reporting or remote configuration.
+- **The extension makes no outbound network requests.** There are no network requests in the extension, the helper or the CLI: no `fetch`, XHR, WebSocket, beacon or analytics code. It has no telemetry, crash reporting or remote configuration.
 - **Your AI agent** sees what you hand it: the agent prompt you copy, and the tool lists and tool results it asks for through the local MCP server. What your agent does with that is covered by your agent's own policy, such as Claude Desktop's or Cursor's.
 - **The sites themselves.** When a page tool runs, it is the site's code talking to the site's servers, just as if you had clicked the button on the page. Likewise, when your agent opens a site (for example, a built-in recipe that opens a store such as Allbirds), that is an ordinary page load in your browser.
 - **Installing.** Installing from the Chrome Web Store or npm downloads Secret Menu from those services, under their own terms.

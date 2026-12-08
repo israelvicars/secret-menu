@@ -88,7 +88,7 @@ export function Popup() {
   return (
     <div className={cn("flex max-h-[600px] w-[380px] flex-col", asPage && "mx-auto my-6 rounded-xl border")} data-testid="popup">
       <div className="relative flex min-h-0 flex-1 flex-col">
-      <main ref={mainRef} data-more-below={moreBelow ? "true" : "false"} id={MAIN_ID} data-state={name} aria-label={asPage ? PAGE_MAIN_LABEL : POPUP_MAIN_LABEL} aria-describedby={MAIN_STATE_ID} className="relative min-h-0 flex-1 overflow-y-auto px-3.5 pt-3 pb-2" aria-busy={state.kind === "loading"}>
+      <main ref={mainRef} data-more-below={moreBelow ? "true" : "false"} id={MAIN_ID} data-state={name} aria-label={asPage ? PAGE_MAIN_LABEL : POPUP_MAIN_LABEL} aria-describedby={MAIN_STATE_ID} className="relative min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-2" aria-busy={state.kind === "loading"}>
         <span id={MAIN_STATE_ID} className="sr-only">State: {name}</span>
         <div ref={contentRef}>
           {state.kind === "loading" && <LoadingSkeleton hidden={!showLoading} />}
@@ -102,7 +102,7 @@ export function Popup() {
                 <div className="font-semibold">Couldn't read this page</div>
                 <div className="mt-1 text-xs text-muted-foreground">{explainError(state.message).cause}</div>
                 <RecheckButton onClick={load} className="mt-1 -ml-1.5" />
-                <details className="mt-1.5 text-[11px] text-muted-foreground">
+                <details className="mt-1.5 text-[12px] text-muted-foreground">
                   <summary className="cursor-pointer">Details</summary>
                   <div className="mt-1 break-all font-mono" data-testid="error-detail">{state.message}</div>
                 </details>
@@ -113,16 +113,16 @@ export function Popup() {
       </main>
         {moreBelow && <div aria-hidden="true" data-testid="scroll-cue" className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-background via-background/80 to-transparent" />}
       </div>
-      <nav aria-label="Secret Menu pages" className={cn("relative flex gap-1.5 border-t px-3.5 py-2", moreBelow && "shadow-[0_-6px_8px_-6px_rgb(0_0_0/0.25)] dark:shadow-[0_-6px_8px_-6px_rgb(0_0_0/0.7)]")}>
-        <Button size="xs" variant="outline" className="h-6 gap-1 px-2 text-[11px]" disabled={state.kind !== "ready"} onClick={() => open(`/handoff.html?tab=${tab?.id}`)} aria-label="Hand off to an agent">
+      <nav aria-label="Secret Menu pages" className={cn("relative flex gap-1.5 border-t px-4 py-2", moreBelow && "shadow-[0_-6px_8px_-6px_rgb(0_0_0/0.25)] dark:shadow-[0_-6px_8px_-6px_rgb(0_0_0/0.7)]")}>
+        <Button size="xs" variant="outline" className="h-6 gap-1 px-2 text-[12px]" disabled={state.kind !== "ready"} onClick={() => open(`/handoff.html?tab=${tab?.id}`)} aria-label="Hand off to an agent">
           <Send className="size-3" aria-hidden="true" /> Hand off to an agent
         </Button>
-        <Button size="xs" variant="ghost" className="h-6 gap-1 px-2 text-[11px]" onClick={() => open("/discover.html")} aria-label="Discover sites">
+        <Button size="xs" variant="ghost" className="h-6 gap-1 px-2 text-[12px]" onClick={() => open("/discover.html")} aria-label="Discover sites">
           <Compass className="size-3" aria-hidden="true" /> Discover sites
         </Button>
       </nav>
-      <footer className="flex items-center justify-between gap-2 border-t px-3.5 py-1.5">
-        <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><Mark />Secret Menu</span>
+      <footer className="flex items-center justify-between gap-2 border-t px-4 py-1.5">
+        <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><Mark />Secret Menu</span>
         <ThemeToggle />
       </footer>
     </div>
@@ -131,7 +131,7 @@ export function Popup() {
 
 function RecheckButton({ onClick, className }: { onClick: () => void; className?: string }) {
   return (
-    <Button size="xs" variant="ghost" onClick={onClick} className={cn("h-6 gap-1 px-1.5 text-[11px] text-muted-foreground", className)} aria-label="Re-check this page's tools" title="Tools can load late; read them again">
+    <Button size="xs" variant="ghost" onClick={onClick} className={cn("h-6 gap-1 px-1.5 text-[12px] text-muted-foreground", className)} aria-label="Re-check this page's tools" title="Tools can load late; read them again">
       <RefreshCw className="size-3" aria-hidden="true" /> Re-check
     </Button>
   );
@@ -174,7 +174,7 @@ function Abilities({ report, favIconUrl, onRecheck }: { report: ExplainReport; f
       <ul className="divide-y border-t" aria-label="Abilities">
         {report.abilities.map((ab, i) => <AbilityRow key={`${ab.title}-${i}`} ab={ab} index={i} onToggle={onToggle} />)}
       </ul>
-      <p className="py-2 text-[10.5px] leading-snug text-muted-foreground" data-testid="read-note">
+      <p className="py-2 text-[12px] leading-snug text-muted-foreground" data-testid="read-note">
         {openRows.size > 0 && <span data-testid="label-legend"><span>hint</span> = the page's own annotations; <span>guessed</span> = Secret Menu's rules; <span>mixed</span> = some of each.{" "}</span>}
         {report.calledPageTools ? `Probed ${report.calledPageTools} read-only tool(s).` : "No page tools were called."}
       </p>
@@ -203,6 +203,11 @@ function AbilityRow({ ab, index, onToggle }: { ab: Ability; index: number; onTog
     setTimeout(() => setCopied(false), 1500);
   };
   const openHowItWorks = async () => { await chrome.tabs.create({ url: HOW_IT_WORKS_URL }); if (!new URLSearchParams(location.search).has("view")) window.close(); };
+  const basisOf = (t: Ability["tools"][number]) => (t.source === "hint" ? "from site hint" : `guessed, ${t.confidence} confidence`);
+  // Same basis (and same notes) for every tool in the group: say it once instead of once per tool.
+  const shared = ab.tools.length > 1 && new Set(ab.tools.map(basisOf)).size === 1;
+  const sameNotes = shared && new Set(ab.tools.map((t) => t.notes.join("; "))).size === 1;
+  const groupNotes = ab.tools[0]?.notes.join("; ") ?? "";
   return (
     <li aria-label={`Ability: ${ab.title}, ${ab.label}`} data-testid="ability-row" data-label={ab.label}>
       <button
@@ -221,29 +226,30 @@ function AbilityRow({ ab, index, onToggle }: { ab: Ability; index: number; onTog
       </button>
       {open && (
         <div ref={detailsRef} id={panelId} role="region" aria-label={`Details for ${ab.title}`} data-testid="ability-details" className="min-w-0 space-y-1.5 pb-2 pl-5">
-          <p className="min-w-0 max-w-full text-[11px] font-normal leading-snug text-foreground [overflow-wrap:anywhere]">{ab.title}</p>
-          <div className="text-[11px] text-muted-foreground"><LabelFrom from={ab.labelFrom} /></div>
+          <p className="min-w-0 max-w-full text-[12px] font-normal leading-snug text-foreground [overflow-wrap:anywhere]">{ab.title}</p>
+          <div className="text-[12px] text-muted-foreground"><LabelFrom from={ab.labelFrom} /></div>
           <div className="flex flex-wrap gap-1" aria-label="Tool names">
             {ab.toolNames.map((name) => (
-              <code key={name} title={name} className="block max-w-full break-all rounded border bg-code px-1 py-px font-mono text-[11px] text-code-foreground">{name}</code>
+              <code key={name} title={name} className="block max-w-full break-all rounded border bg-code px-1 py-px font-mono text-[12px] text-code-foreground">{name}</code>
             ))}
           </div>
           {ab.tools.some((t) => t.notes.length || t.source !== "hint") && (
             <ul className="space-y-0.5" aria-label="Notes">
-              {ab.tools.map((t) => (
-                <li key={t.name} className="min-w-0 text-[11px] leading-snug text-muted-foreground">
-                  <span title={t.name} className="break-all font-mono text-foreground">{t.name}</span>: {t.source === "hint" ? "from site hint" : `guessed, ${t.confidence} confidence`}
-                  {t.notes.length ? ` · ${t.notes.join("; ")}` : ""}
+              {shared && <li className="min-w-0 text-[12px] leading-snug text-muted-foreground" data-testid="basis-shared">{ab.tools.length === 2 ? "Both tools" : `All ${ab.tools.length} tools`}: {basisOf(ab.tools[0]!)}{sameNotes && groupNotes ? ` · ${groupNotes}` : ""}</li>}
+              {ab.tools.filter((t) => !sameNotes && (!shared || t.notes.length)).map((t) => (
+                <li key={t.name} className="min-w-0 text-[12px] leading-snug text-muted-foreground">
+                  <span title={t.name} className="break-all font-mono text-foreground">{t.name}</span>:{shared ? "" : ` ${basisOf(t)}`}
+                  {t.notes.length ? `${shared ? " " : " · "}${t.notes.join("; ")}` : ""}
                 </li>
               ))}
             </ul>
           )}
-          <div className="min-w-0 max-w-full whitespace-pre-wrap rounded-md border bg-code p-2 text-[11.5px] leading-snug [overflow-wrap:anywhere]" data-testid="agent-prompt">{ab.example.prompt}</div>
+          <div className="min-w-0 max-w-full whitespace-pre-wrap rounded-md border bg-code p-2 text-[12px] leading-snug [overflow-wrap:anywhere]" data-testid="agent-prompt">{ab.example.prompt}</div>
           <div className="flex flex-wrap items-center gap-2">
-            <Button size="xs" variant="outline" onClick={copy} className="h-6 gap-1 px-2 text-[11px]" aria-label={`Copy agent prompt for ${ab.title}`}>
+            <Button size="xs" variant="outline" onClick={copy} className="h-6 gap-1 px-2 text-[12px]" aria-label={`Copy agent prompt for ${ab.title}`}>
               <CopyLabel copied={copied} label="Copy agent prompt" iconClassName="size-3" />
             </Button>
-            <Button size="xs" variant="link" onClick={openHowItWorks} data-testid="how-it-works" className="h-auto px-0 py-0.5 text-[11px] text-muted-foreground underline">How does this work?</Button>
+            <Button size="xs" variant="link" onClick={openHowItWorks} data-testid="how-it-works" className="h-auto px-0 py-0.5 text-[12px] text-muted-foreground underline">How does this work?</Button>
           </div>
         </div>
       )}
@@ -278,13 +284,13 @@ function Empty({ state, favIconUrl, name, onRecheck, onDiscover }: { state: Extr
           <div data-testid="flag-hint" data-reason={state.reason}>
             <p className="mt-1.5 text-xs leading-snug text-muted-foreground">{body}</p>
             {state.reason === "no-webmcp" && <div className="mt-1.5">
-              <Button size="xs" variant="outline" onClick={turnOnFlag} data-testid="open-webmcp-flag" className="h-6 px-2 text-[11px]">Turn on WebMCP in Chrome</Button>
-              {!flagFailed ? <div className="mt-1 text-[10.5px] text-muted-foreground" data-testid="webmcp-flag-note">Set it to Enabled, then relaunch Chrome.</div> : <>
-                <div className="mt-1 flex items-center gap-2"><Button size="xs" variant="outline" onClick={copyFlag} data-testid="copy-webmcp-flag" className="h-6 px-2 text-[11px]"><CopyLabel copied={copied} label="Copy address" iconClassName="size-3" /></Button><span className="text-[10.5px] text-muted-foreground" data-testid="copy-webmcp-flag-note">Paste it into the address bar.</span></div>
-                <code className="mt-1 block break-all font-mono text-[10.5px] text-muted-foreground">{WEBMCP_FLAG_URL}</code>
+              <Button size="xs" variant="outline" onClick={turnOnFlag} data-testid="open-webmcp-flag" className="h-6 px-2 text-[12px]">Turn on WebMCP in Chrome</Button>
+              {!flagFailed ? <div className="mt-1 text-[12px] text-muted-foreground" data-testid="webmcp-flag-note">Set it to Enabled, then relaunch Chrome.</div> : <>
+                <div className="mt-1 flex items-center gap-2"><Button size="xs" variant="outline" onClick={copyFlag} data-testid="copy-webmcp-flag" className="h-6 px-2 text-[12px]"><CopyLabel copied={copied} label="Copy address" iconClassName="size-3" /></Button><span className="text-[12px] text-muted-foreground" data-testid="copy-webmcp-flag-note">Paste it into the address bar.</span></div>
+                <code className="mt-1 block break-all font-mono text-[12px] text-muted-foreground">{WEBMCP_FLAG_URL}</code>
               </>}
             </div>}
-            {state.reason === "no-tools" && <Button size="xs" variant="link" onClick={onDiscover} data-testid="discover-with-tools" className="mt-1 h-auto px-0 py-0.5 text-[11px] underline">Discover sites with tools</Button>}
+            {state.reason === "no-tools" && <Button size="xs" variant="link" onClick={onDiscover} data-testid="discover-with-tools" className="mt-1 h-auto px-0 py-0.5 text-[12px] underline">Discover sites with tools</Button>}
           </div>
         )}
         {onRecheck && <RecheckButton onClick={onRecheck} className="mt-1 -ml-1.5" />}
